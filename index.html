@@ -4516,34 +4516,36 @@ const TERMS = {
             };
 
             // 配給会社 → 表示名・カラー（グループ集計用）
+            // 色は全社同じ（特定の会社・グループが目立たないように。2026-12-11）
+            const DIST_C = '#6b7a87';
             const distMeta = (raw) => {
                 const first = (raw || '').split('/')[0].trim();
                 const T = {
-                    'Toho':            { jp: '東宝',            c: '#b5544a' },
-                    'Toho Towa':       { jp: '東宝東和',        c: '#d08b52' },
-                    'Towa Pictures':   { jp: '東和ピクチャーズ', c: '#c97b3c' },
-                    'WDS':             { jp: 'ディズニー',      c: '#1b3a5b' },
-                    'WB':              { jp: 'ワーナー',        c: '#6b7a87' },
-                    'Shochiku':        { jp: '松竹',            c: '#2f7d5b' },
-                    'Toei':            { jp: '東映',            c: '#7a5ea3' },
-                    'SPE':             { jp: 'ソニー(SPE)',     c: '#3f7cac' },
-                    'Gaga':            { jp: 'ギャガ',          c: '#9a7233' },
-                    'Kadokawa':        { jp: 'KADOKAWA',        c: '#6b7b46' },
-                    'Kino Films':      { jp: 'キノフィルムズ',   c: '#7d8a5b' },
-                    'Klockworx':       { jp: 'クロックワークス', c: '#a88b5a' },
-                    'Aniplex':         { jp: 'アニプレックス',   c: '#a34a6a' },
-                    'Asmik Ace':       { jp: 'アスミック',      c: '#5b8a8a' },
-                    'Nikkatsu':        { jp: '日活',            c: '#8a5b5b' },
-                    'Khara':           { jp: 'カラー',          c: '#6a6a8a' },
-                    'Bandai Namco Filmworks': { jp: 'バンナム',  c: '#c05a7a' },
-                    'Avex Filmlabels': { jp: 'エイベックス',    c: '#4a7a9a' },
-                    'Pony Canyon':     { jp: 'ポニーキャニオン', c: '#7a8a4a' },
-                    'Happinet Phantom Studios': { jp: 'ハピネット', c: '#9a6a4a' },
-                    'Tokyo Theatres':  { jp: '東京テアトル',    c: '#6a8a6a' },
+                    'Toho':            { jp: '東宝',            c: DIST_C },
+                    'Toho Towa':       { jp: '東宝東和',        c: DIST_C },
+                    'Towa Pictures':   { jp: '東和ピクチャーズ', c: DIST_C },
+                    'WDS':             { jp: 'ディズニー',      c: DIST_C },
+                    'WB':              { jp: 'ワーナー',        c: DIST_C },
+                    'Shochiku':        { jp: '松竹',            c: DIST_C },
+                    'Toei':            { jp: '東映',            c: DIST_C },
+                    'SPE':             { jp: 'ソニー(SPE)',     c: DIST_C },
+                    'Gaga':            { jp: 'ギャガ',          c: DIST_C },
+                    'Kadokawa':        { jp: 'KADOKAWA',        c: DIST_C },
+                    'Kino Films':      { jp: 'キノフィルムズ',   c: DIST_C },
+                    'Klockworx':       { jp: 'クロックワークス', c: DIST_C },
+                    'Aniplex':         { jp: 'アニプレックス',   c: DIST_C },
+                    'Asmik Ace':       { jp: 'アスミック',      c: DIST_C },
+                    'Nikkatsu':        { jp: '日活',            c: DIST_C },
+                    'Khara':           { jp: 'カラー',          c: DIST_C },
+                    'Bandai Namco Filmworks': { jp: 'バンナム',  c: DIST_C },
+                    'Avex Filmlabels': { jp: 'エイベックス',    c: DIST_C },
+                    'Pony Canyon':     { jp: 'ポニーキャニオン', c: DIST_C },
+                    'Happinet Phantom Studios': { jp: 'ハピネット', c: DIST_C },
+                    'Tokyo Theatres':  { jp: '東京テアトル',    c: DIST_C },
                 };
                 if (T[first]) return T[first];
-                if (first.indexOf('Toho') === 0) return { jp: '東宝', c: '#b5544a' };
-                return { jp: first || 'その他', c: '#94a3b8' };
+                if (first.indexOf('Toho') === 0) return { jp: '東宝', c: DIST_C };
+                return { jp: first || 'その他', c: DIST_C };
             };
 
             // 該当週の興収ランキングを TOP30 まで拡張（11位以降は継続上映作品の推定値）
