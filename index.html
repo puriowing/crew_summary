@@ -2,8 +2,16 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CREW - 市場分析</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#1c325f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CREW市場">
 
     <!-- React & ReactDOM (production builds: smaller + faster load) -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -1625,6 +1633,7 @@
   body{padding-top:0!important;padding-left:0!important;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .gothic-sidebar{display:none!important}
   .gothic-topbar{position:sticky!important;top:0;left:0!important;height:auto!important;z-index:70;border-bottom-width:2px}
+  .gothic-topbar{padding-top:env(safe-area-inset-top)}
   .gothic-topbar .tb-inner{flex-wrap:wrap!important;padding:9px 12px 9px 14px!important;gap:6px 10px!important;min-height:54px}
   .gothic-topbar .gothic-btn,.gothic-topbar .tb-search,.gothic-topbar .csv-name{display:none!important}
   .gothic-topbar .tb-title{order:1;flex:1 1 auto;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
