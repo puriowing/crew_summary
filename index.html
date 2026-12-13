@@ -1617,6 +1617,55 @@
 .fc-conf.lo{color:#bf5340}
 .tl-cell.tl-sum .sum-bar.lv-busy{background:#2d5f96}
 
+
+/* ===== スマホ（〜820px）：作品分析・劇場ダッシュボードと同じ構成（上部1行＋下部メニュー＋「…」シート） 2026-12-13 ===== */
+.m-only{display:none}
+@media (max-width:820px){
+  .m-only{display:revert}
+  body{padding-top:0!important;padding-left:0!important;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .gothic-sidebar{display:none!important}
+  .gothic-topbar{position:sticky!important;top:0;left:0!important;height:auto!important;z-index:70;border-bottom-width:2px}
+  .gothic-topbar .tb-inner{flex-wrap:wrap!important;padding:9px 12px 9px 14px!important;gap:6px 10px!important;min-height:54px}
+  .gothic-topbar .gothic-btn,.gothic-topbar .tb-search,.gothic-topbar .csv-name{display:none!important}
+  .gothic-topbar .tb-title{order:1;flex:1 1 auto;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+  .gothic-topbar .tb-title small{display:none}
+  .gothic-topbar .m-logo{display:inline-flex;align-items:center;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:800;letter-spacing:.22em;font-size:15px;color:var(--paper);padding-right:10px;border-right:1px solid #556587}
+  .gothic-topbar .tb-spacer{display:none}
+  .gothic-topbar .tb-period{order:2;text-align:right}
+  .gothic-topbar .tb-period .k{font-size:9px}
+  .gothic-topbar .tb-period .v{font-size:12px}
+  .gothic-topbar .m-more{order:3;display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid #556587;color:#fff;cursor:pointer}
+  .gothic-topbar .weekly-subnav{order:4;flex:1 0 100%;display:flex;align-items:center;gap:8px}
+  .gothic-topbar .weekly-subnav select{flex:1;min-width:0;padding:5px 8px;font-size:12px}
+  .m-bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--rule2);box-shadow:0 -4px 14px rgba(20,30,50,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .m-bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px 6px;border:none;background:transparent;border-radius:10px;font-family:'Noto Sans JP',sans-serif;font-size:10.5px;font-weight:700;color:var(--sub);cursor:pointer}
+  .m-bnav button svg{width:20px;height:20px}
+  .m-bnav button.on{background:#e7edf3;color:#1c325f}
+  .m-grp{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 4px;scrollbar-width:none}
+  .m-grp::-webkit-scrollbar{display:none}
+  .m-grp button{flex:0 0 auto;border:1px solid var(--rule2);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .m-grp button.on{background:#1c325f;border-color:#1c325f;color:#fff}
+  .sub-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .sub-tabs::-webkit-scrollbar{display:none}
+  .sub-tabs .st-lb{display:none}
+  .sub-tabs .st-btn{padding:7px 11px 6px;font-size:12px}
+  main{padding-top:14px!important}
+  .m-mask{display:block;position:fixed;inset:0;background:rgba(15,22,32,.45);z-index:9100}
+  .m-sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9101;background:#fff;border-radius:18px 18px 0 0;max-height:82vh;overflow-y:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+  .m-sheet .grip{width:40px;height:4px;border-radius:4px;background:#d5dae0;margin:4px auto 10px}
+  .m-sheet .hd{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:12px 4px 6px}
+  .m-sheet .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:transparent;padding:12px 6px;border-bottom:1px solid #eef1f4;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+  .m-sheet .row svg{width:18px;height:18px;color:var(--ink2);flex-shrink:0}
+  .m-sheet .row .st{margin-left:auto;font-size:11px;font-weight:700;color:var(--sub)}
+  .m-sheet .row .st.on{color:#2d5f96}
+  .m-sheet .row.on{color:#1c325f;background:#eef3f9}
+  .m-sheet .row small{display:block;font-size:10.5px;font-weight:500;color:var(--sub)}
+  .m-sheet .note{font-size:10.5px;color:var(--sub);margin:8px 4px 0}
+  .toc-open-btn,.toc-rail{display:none!important}
+  .chart-mode-toggle{flex-wrap:wrap}
+  .m-tier{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 10px!important}
+  .m-tier>:first-child{grid-column:1/-1}
+}
     </style>
 </head>
 <body>
@@ -1667,6 +1716,16 @@
                 { id:'forecast', nm:'予測・ポテンシャル', en:'FORECAST',  ic:'trending',  tabs:['outlook','titleForecast','potential'] }
             ]}
         ];
+        // スマホの下部メニュー（NAV_SECTIONS の項目をまとめた5つ）
+        const MOBILE_NAV = [
+            { nm:'ホーム', ic:'chartBar', items:['home'] },
+            { nm:'週次',   ic:'calendar', items:['weekly'] },
+            { nm:'供給',   ic:'film',     items:['supply','theaters','pricing'] },
+            { nm:'観客',   ic:'users',    items:['journey','earned','audience'] },
+            { nm:'成果',   ic:'wallet',   items:['outcome','forecast'] }
+        ];
+        const NAV_ITEM_BY_ID = {};
+        NAV_SECTIONS.forEach(g => g.items.forEach(it => { NAV_ITEM_BY_ID[it.id] = it; }));
         const SECTION_OF_TAB = (() => {
             const m = {};
             NAV_SECTIONS.forEach(g => g.items.forEach(it => it.tabs.forEach(t => { m[t] = it; })));
@@ -3167,6 +3226,7 @@ const TERMS = {
             const [fcTitle, setFcTitle] = useState(null);   // 作品の予測ページで選択中の作品
             const [acctId, setAcctId] = useState('gaie');    // 閲覧アカウント（デモ用）
             const [acctOpen, setAcctOpen] = useState(false);
+            const [mSheet, setMSheet] = useState(false);   // スマホの「…」シート
             const [reportOpen, setReportOpen] = useState(false);
             const [reportWeek, setReportWeek] = useState(null);
             const [reportBuzz, setReportBuzz] = useState(true);    // 口コミ・評判章の同梱
@@ -5070,7 +5130,7 @@ const TERMS = {
                     {/* ===== Top control bar ===== */}
                     <div className="gothic-topbar">
                         <div className="tb-inner">
-                            <div className="tb-title">{pageTitle[0]}<small>{pageTitle[1]}</small></div>
+                            <div className="tb-title"><span className="m-only m-logo">CREW</span><span>{pageTitle[0]}</span><small>{pageTitle[1]}</small></div>
                             {currentZone === 'weekly' && (
                                 <div className="weekly-subnav" style={{height:'auto'}}>
                                     <span className="week-label" style={{color:'#8a929a'}}>対象週</span>
@@ -5106,7 +5166,7 @@ const TERMS = {
                             <label className="gothic-btn">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 CSV読込
-                                <input type="file" accept=".csv" onChange={(e) => {
+                                <input id="csvFileInput" type="file" accept=".csv" onChange={(e) => {
                                     const file = e.target.files[0];
                                     if (!file) return;
                                     const reader = new FileReader();
@@ -5130,13 +5190,30 @@ const TERMS = {
                                     e.target.value = '';
                                 }} />
                             </label>
-                            {csvFileName && <span style={{fontSize:'10px',color:'#7fd0a8',fontWeight:700,maxWidth:'110px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'Roboto',sans-serif"}} title={csvFileName}>✓ {csvFileName}</span>}
+                            {csvFileName && <span className="csv-name" style={{fontSize:'10px',color:'#7fd0a8',fontWeight:700,maxWidth:'110px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'Roboto',sans-serif"}} title={csvFileName}>✓ {csvFileName}</span>}
                             <div className="tb-period">
                                 <span className="k">{shownWeekSrc}</span>
                                 <span className="v" style={{display:'block'}}>{globalWeekLabels[shownWeekIdx] || '—'}</span>
                             </div>
+                            <button className="m-only m-more" onClick={() => setMSheet(true)} aria-label="その他の操作">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                            </button>
                         </div>
                     </div>
+
+                    {/* ===== スマホの下部メニュー ===== */}
+                    <nav className="m-only m-bnav">
+                        {MOBILE_NAV.map(m => {
+                            const cur = SECTION_OF_TAB[activeTab];
+                            const on = !selectedInputMovie && cur && m.items.indexOf(cur.id) >= 0;
+                            return (
+                                <button key={m.nm} className={on ? 'on' : ''} onClick={() => goTab(NAV_ITEM_BY_ID[m.items[0]].tabs[0])}>
+                                    <Icon path={icons[m.ic]} className="w-5 h-5" />
+                                    <span>{m.nm}</span>
+                                </button>
+                            );
+                        })}
+                    </nav>
 
                     <main className="max-w-7xl mx-auto px-4 py-6">
                         {/* ======================= MOVIE DETAIL PAGE ======================= */}
@@ -5306,6 +5383,19 @@ const TERMS = {
                             )}
                         </div>);
                         })() : (<>
+                        {/* ===== スマホ：下部メニューの中の項目切替 ===== */}
+                        {(() => {
+                            const cur = SECTION_OF_TAB[activeTab];
+                            const grp = cur && MOBILE_NAV.find(m => m.items.indexOf(cur.id) >= 0);
+                            if (!grp || grp.items.length < 2) return null;
+                            return (
+                                <div className="m-only m-grp">
+                                    {grp.items.map(id => (
+                                        <button key={id} className={id === cur.id ? 'on' : ''} onClick={() => goTab(NAV_ITEM_BY_ID[id].tabs[0])}>{NAV_ITEM_BY_ID[id].nm}</button>
+                                    ))}
+                                </div>
+                            );
+                        })()}
                         {/* ===== セクション内のページ切替（サイドバーを短く保つための2段目） ===== */}
                         {(() => {
                             const sec = SECTION_OF_TAB[activeTab];
@@ -9527,7 +9617,7 @@ const TERMS = {
                                                             const w = Math.min(100, t.rev / physTAM * 100);
                                                             const pct = +(t.rev / physTAM * 100).toFixed(t.rev === physTAM ? 0 : 1);
                                                             return (
-                                                            <div key={i} style={{ display:'grid', gridTemplateColumns:'210px 1fr 128px', gap:'12px', alignItems:'center', padding:'9px 0', borderBottom: i < tiers.length - 1 ? '1px dashed var(--rule)' : 'none' }}>
+                                                            <div key={i} className="m-tier" style={{ display:'grid', gridTemplateColumns:'210px 1fr 128px', gap:'12px', alignItems:'center', padding:'9px 0', borderBottom: i < tiers.length - 1 ? '1px dashed var(--rule)' : 'none' }}>
                                                                 <div>
                                                                     <div style={{ fontSize:'12px', fontWeight:800, color:t.c, lineHeight:1.25 }}>{t.l}</div>
                                                                     <div style={{ fontSize:'9.5px', color:'var(--sub)', marginTop:2, lineHeight:1.35 }}>{t.sub}</div>
@@ -11380,6 +11470,47 @@ const TERMS = {
                     )}
 
                     {/* ===== 指標検索パレット ===== */}
+                    {mSheet && (<>
+                        <div className="m-mask" onClick={() => setMSheet(false)}></div>
+                        <div className="m-sheet">
+                            <div className="grip"></div>
+                            <button className="row" onClick={() => { setMSheet(false); setPaletteOpen(true); setPaletteQ(''); }}>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                指標を検索<span className="st">193項目</span>
+                            </button>
+                            {isAdmin && (
+                                <button className="row" onClick={() => { setMSheet(false); setReportWeek(globalCurrentIdx); setReportOpen(true); }}>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    週次レポートを作る
+                                </button>
+                            )}
+                            <button className="row" onClick={() => { setMSheet(false); setGlossaryOpen(true); }}>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                用語集
+                            </button>
+                            <button className="row" onClick={() => setShowDataSource(!showDataSource)}>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+                                データソースを表示<span className={'st' + (showDataSource ? ' on' : '')}>{showDataSource ? 'ON' : 'OFF'}</span>
+                            </button>
+                            <button className="row" onClick={() => setShowInsight(!showInsight)}>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                インサイトを表示<span className={'st' + (showInsight ? ' on' : '')}>{showInsight ? 'ON' : 'OFF'}</span>
+                            </button>
+                            <button className="row" onClick={() => { setMSheet(false); const el = document.getElementById('csvFileInput'); if (el) el.click(); }}>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                CSVを読み込む{csvFileName && <span className="st on">✓ {csvFileName}</span>}
+                            </button>
+                            <div className="hd">閲覧アカウント</div>
+                            {ACCOUNTS.map(a => (
+                                <button key={a.id} className={'row' + (a.id === acctId ? ' on' : '')}
+                                        onClick={() => { setAcctId(a.id); if (a.role !== 'admin') setReportOpen(false); setMSheet(false); }}>
+                                    <span>{a.co}<small>{a.dept}</small></span>
+                                    {a.id === acctId && <span className="st on">表示中</span>}
+                                </button>
+                            ))}
+                            <div className="note">デモ用の切替です。実際の認証は行っていません。</div>
+                        </div>
+                    </>)}
                     {paletteOpen && (
                         <div className="cmdk-mask" onClick={() => setPaletteOpen(false)}>
                             <div className="cmdk" onClick={(e) => e.stopPropagation()}>
